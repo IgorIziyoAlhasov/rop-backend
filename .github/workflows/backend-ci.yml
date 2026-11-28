@@ -1,0 +1,36 @@
+name: Backend database QA
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  local-database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run supabase:start
+      - name: Rebuild disposable database
+        run: npm run supabase:reset:local
+      - name: Database tests
+        shell: bash
+        run: |
+          mkdir -p reports
+          set -o pipefail
+          npm run test:db 2>&1 | tee reports/database-tests.log
+      - name: Upload QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: database-qa
+          path: reports/
+          if-no-files-found: warn
+      - name: Stop local services
+        if: always()
+        run: npm run supabase:stop

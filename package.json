@@ -1,0 +1,19 @@
+{
+  "name": "rop-backend",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "supabase:start": "supabase start",
+    "supabase:status": "supabase status",
+    "supabase:stop": "supabase stop",
+    "supabase:reset:local": "supabase db reset --local",
+    "test:db": "supabase test db --local",
+    "test": "npm run test:db"
+  },
+  "devDependencies": {
+    "supabase": "2.75.0"
+  }
+}

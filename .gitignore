@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+reports/
+coverage/
+*.log
+supabase/.temp/
+supabase/.branches/
+supabase/signing_keys.json
